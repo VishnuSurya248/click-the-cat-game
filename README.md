@@ -32,7 +32,7 @@ Start playing!
 
 ## Preview  
 
-https://github.com/user-attachments/assets/c0de45c0-85b7-4b0f-b716-73f2f0c0aa59
+https://github.com/user-attachments/assets/20fcd0e7-280e-4ebd-88e5-5bfee07c17df
 
 ---
 **Catch the Cat — Can You Beat the Trap?**
