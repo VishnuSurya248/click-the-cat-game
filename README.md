@@ -30,14 +30,14 @@ Launch index.html in your browser.
 
 Start playing!
 
+## Preview  
+
+https://github.com/user-attachments/assets/c0de45c0-85b7-4b0f-b716-73f2f0c0aa59
+
 ---
 **Catch the Cat — Can You Beat the Trap?**
 
 **Click fast. Think faster. Don't get trapped!**
 ---
-
-
-
-
 
 
