@@ -1,0 +1,186 @@
+<!-- GitHub Pages trigger -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Click the Cat (Hidden Code!)</title>
+
+    <script>
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+        if (isMobileDevice()) {
+            document.open();
+            document.write(`
+                <style>
+                    body { background-color: #0c0c0c; color: white; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; padding: 20px; font-size: 1.2rem; }
+                </style>
+                <div>
+                    <h1>Not Supported</h1>
+                    <p>This page is not supported on mobile devices or tablets.</p>
+                    <p>Please try to open it on a laptop or PC.</p>
+                </div>
+            `);
+            document.close();
+            throw new Error('Mobile device detected. Halting script execution.');
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0c0c0c; 
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden; 
+            position: relative;
+        }
+        .background-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: var(--dot-color, #00ff0d); 
+            background-image: repeating-radial-gradient(circle at center, transparent, transparent 0px, #0c0c0c 1px, #0c0c0c 15px);
+            background-size: 5px 5px;
+        }
+        .content {
+            position: relative; z-index: 1; padding: 50px; text-align: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .content.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        #cat-emoji {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(60px, 10vw, 90px); 
+            height: clamp(60px, 10vw, 90px);
+            z-index: 10; 
+            transition: top 0.8s linear, left 0.8s linear;
+            cursor: pointer; 
+        }
+     #bomb-emoji {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    width: clamp(120px, 14vw, 160px);
+    height: clamp(120px, 14vw, 160px);
+    z-index: 10;
+    transition: top 0.9s linear, left 0.9s linear;
+    cursor: pointer;
+}
+        
+        #score-display {
+            position: fixed; top: 20px; left: 20px; z-index: 100;
+            font-size: clamp(1.5rem, 6vw, 2.5rem); 
+            font-weight: bold; color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+        }
+        #high-score-display {
+            position: fixed; top: 65px; left: 20px; z-index: 100;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            font-weight: bold; color: #aaa;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        .shake { animation: shake 0.5s linear; }
+        .hidden { display: none; }
+        /* --- NEW: Add this for the click pulse effect --- */
+        .clicked {
+            /* 'pulse' is the name of our animation */
+            /* It runs for 0.2 seconds, once */
+            animation: pulse 0.2s 1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); } /* Gets 20% bigger */
+            100% { transform: scale(1); }
+        }
+        /* Game Over / Trap Caught Overlay */
+#trap-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 99990;
+    color: #fff;
+    text-align: center;
+    font-family: inherit;
+    padding: 20px;
+}
+
+#trap-overlay.hidden {
+    display: none;
+}
+
+#trap-overlay-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 22px rgba(255, 0, 40, 0.9));
+    animation: trapPulse 0.6s infinite alternate ease-in-out;
+}
+
+#trap-overlay h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: #ff3b3b;
+    letter-spacing: 1px;
+}
+
+#trap-overlay p {
+    margin: 0;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+#restart-game-btn {
+    margin-top: 8px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #ff2a2a;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+#restart-game-btn:hover {
+    background: #ff4d4d;
+    transform: scale(1.06);
+}
+    </style>
+</head>
+<body>
+    <div id="score-display">Score: 0</div>
+    <div id="high-score-display">Best: 0</div>
+
+    <div class="background-grid"></div>
+    
+    <div class="content">
+        <h1>Welcome to Useless Website</h1>
+        <p id="welcome-message"></p>
+    </div>
+    
+    <img id="cat-emoji" src="images.jpeg" alt="Cat Emoji"> 
+    <img id="bomb-emoji" src="trap.png" alt="Bomb Emoji" class="hidden"> 
+
+    
+    <script src="game.js"></script>
+
+</body>
+
+</html>
