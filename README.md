@@ -31,11 +31,12 @@ Launch index.html in your browser.
 Start playing!
 
 ---
-
-👨‍💻 Author
-
-Developed with JavaScript.
-
 Catch the Cat — Can You Beat the Trap? 
+**Click fast. Think faster. Don't get trapped!**
+---
 
-Click fast. Think faster. Don't get trapped!
+
+
+
+
+
