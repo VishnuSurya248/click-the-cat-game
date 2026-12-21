@@ -1,4 +1,5 @@
-# 🐱 Catch the Cat — Can You Beat the Trap?
+# <img width="224" height="224" alt="images" src="https://github.com/user-attachments/assets/6c19b4f6-7199-4b3a-9a22-2c605c96f06c" />
+ Catch the Cat — Can You Beat the Trap?
 
 A fun and challenging browser game where you click a randomly moving cat to increase your score while avoiding traps.
 
@@ -35,15 +36,6 @@ Start playing!
 
 Developed with JavaScript.
 
-Catch the Cat — Can You Beat the Trap?
-
-Click fast. Think faster. Don't get trapped!
-
-
-
-
-
-
-Catch the Cat — Can You Beat the Trap?
+Catch the Cat — Can You Beat the Trap? 
 
 Click fast. Think faster. Don't get trapped!
